@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1">Proyecto Spring Boot - Evaluación</span>
+    </div>
+</nav>
+
+<main class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center rounded-top-4">
+                    <h3 class="mb-0">Detalle del Producto</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <label class="fw-bold">Nombre:</label>
+                        <span class="ms-2" th:text="${item.nombre}">Nombre del producto</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="fw-bold">Categoría:</label>
+                        <span class="ms-2" th:text="${item.categoria}">Categoría</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="fw-bold">Cantidad:</label>
+                        <span class="ms-2" th:text="${item.cantidad}">0</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="fw-bold">Precio:</label>
+                        <span class="ms-2">$</span><span th:text="${item.precio}">0.00</span>
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        Esta información fue enviada desde el controlador MVC usando Thymeleaf.
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a class="btn btn-success" href="/api/v1/productos" target="_blank">
+                            Ver API REST JSON
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
